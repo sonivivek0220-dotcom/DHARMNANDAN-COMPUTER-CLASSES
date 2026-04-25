@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a5276;
+            --secondary: #2874a6;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(40, 116, 166, 0.8)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Courses */
+        .courses {
+            padding: 80px 0;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .course-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-body {
+            padding: 2rem;
+        }
+
+        .course-list {
+            list-style: none;
+        }
+
+        .course-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .course-list li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .certificate-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* AI Section */
+        .ai-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .ai-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ai-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .ai-features li {
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .ai-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content p {
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .ai-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <div class="logo-icon">💻</div>
+                    <div>
+                        <div>ધર્મનંદન</div>
+                        <div style="font-size: 0.8rem; opacity: 0.8;">Computer Classes</div>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#ai">AI Learning</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>ધર્મનંદન કમ્પ્યુટર ક્લાસિસ</h1>
+            <p>MS Office + Tally + Graphic Design + AI Course</p>
+            <p>Government Certificate with Professional Training</p>
+            <p>Owner: વિવેક સર | +91 7990069436</p>
+            <a href="#contact" class="cta-button">જોડાવા માટે ક્લિક કરો</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>શું આપણે શીખવવું છે?</h2>
+                <p>અમે તમને નવીનતમ ટેકનોલોજી સાથે સજ્જ કરીએ છીએ</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">�</div>
+                    <h3>Tally Prime</h3>
+                    <p>Accounting Software - GST, Tax, Inventory Management</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Graphic Design</h3>
+                    <p>Photoshop, CorelDRAW, Illustrator - Creative Designing</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">�📄</div>
+                    <h3>MS Office</h3>
+                    <p>Word, Excel, PowerPoint, Access અને Outlook ની સંપૂર્ણ માહિતી</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Tools</h3>
+                    <p>ChatGPT, Microsoft Copilot અને અન્ય AI ટૂલ્સનો ઉપયોગ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Government Certificate</h3>
+                    <p>માન્ય સરકારી પ્રમાણપત્ર મેળવો</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Expert Faculty</h3>
+                    <p>અનુભવી શિક્ષકો પાસેથી શીખો</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>અમારા કોર્સ</h2>
+                <p>વિદ્યાર્થીઓની જરૂરિયાત મુજબ વિવિધ કોર્સ</p>
+            </div>
+            <div class="course-grid">
+                <!-- Tally Accounting -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Tally Prime</h3>
+                        <p>સંપૂર્ણ એકાઉન્ટિંગ</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-list">
+                            <li>Tally Prime Basics</li>
+                            <li>Company Creation</li>
+                            <li>GST Tax Filing</li>
+                            <li>Inventory Management</li>
+                            <li>Payroll Accounting</li>
+                            <li>Banking Transactions</li>
+                        </ul>
+                        <span class="certificate-badge">🏆 Government Certificate</span>
+                    </div>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Graphic Design</h3>
+                        <p>ક્રિએટિવ ડિઝાઇનિંગ</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-list">
+                            <li>Adobe Photoshop</li>
+                            <li>CorelDRAW</li>
+                            <li>Adobe Illustrator</li>
+                            <li>Logo Design</li>
+                            <li>Banner & Poster Design</li>
+                            <li>Photo Editing</li>
+                        </ul>
+                        <span class="certificate-badge">🏆 Government Certificate</span>
+                    </div>
+                </div>
+
+                <!-- CCC Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>CCC - Course on Computer Concepts</h3>
+                        <p>MS Office + Basic Computer</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-list">
+                            <li>MS Windows</li>
+                            <li>Paint Brush</li>
+                            <li>WordPad</li>
+                            <li>Sound & Video</li>
+                            <li>Photo Editing</li>
+                            <li>MS Word</li>
+                            <li>MS Excel</li>
+                            <li>Advanced Excel</li>
+                            <li>MS PowerPoint</li>
+                            <li>Internet & Email</li>
+                        </ul>
+                        <span class="certificate-badge">🏆 Government Certificate</span>
+                    </div>
+                </div>
+
+                <!-- MS Office Advanced -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>MS Office Advanced</h3>
+                        <p>વિસ્તૃત MS Office શીખો</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-list">
+                            <li>Advanced Excel</li>
+                            <li>Excel Formulas & Functions</li>
+                            <li>PowerPoint Presentations</li>
+                            <li>Mail Merge</li>
+                            <li>Data Management</li>
+                            <li>Office Automation</li>
+                        </ul>
+                        <span class="certificate-badge">🏆 Government Certificate</span>
+                    </div>
+                </div>
+
+                <!-- AI Integration -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>AI + MS Office</h3>
+                        <p>AI સાથે આધુનિક બનો</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-list">
+                            <li>ChatGPT Integration</li>
+                            <li>Microsoft Copilot</li>
+                            <li>AI-Powered Excel</li>
+                            <li>Smart Presentations</li>
+                            <li>Automation with AI</li>
+                            <li>Future of Work with AI</li>
+                        </ul>
+                        <span class="certificate-badge">🏆 Government Certificate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="ai-section" id="ai">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-text">
+                    <h2>🤖 AI સાથે ભવિષ્ય બનાવો</h2>
+                    <p>આજના યુગમાં AI એ જરૂરી છે. અમે તમને AI ટૂલ્સ શીખવીએ છીએ જેથી તમે કામમાં આગળ રહો.</p>
+                    <ul class="ai-features">
+                        <li>
+                            <div class="ai-icon">⚡</div>
+                            <div>
+                                <strong>ChatGPT</strong>
+                                <p>AI સાથે લેખન, કોડિંગ અને સંશોધન</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="ai-icon">📊</div>
+                            <div>
+                                <strong>Microsoft Copilot</strong>
+                                <p>Office માં AI નો ઉપયોગ</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="ai-icon">🎯</div>
+                            <div>
+                                <strong>AI Automation</strong>
+                                <p>કામની ગતિ વધારો</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 8rem;">🤖💻</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>સંપર્ક કરો</h2>
+                <p>કોઈપણ પ્રશ્ન માટે અમને સંપર્ક કરો</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>સરનામું</h3>
+                    <p>VIVEKANAND NAGAR, 40/80 FEET ROAD</p>
+                    <p>SHREEJI HOSPITAL OPP, NEAR RAM LALLA CHOWK</p>
+                    <p>RAJKOT, GUJARAT - 360002</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>ફોન</h3>
+                    <p>+91 7990069436</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>sonivivek0220@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>ધર્મનંદન કમ્પ્યુટર ક્લાસિસ</h3>
+                <p>Tally + Graphic Design + MS Office + AI Course</p>
+                <p>Government Certificate | Owner: વિવેક સર</p>
+                <p>📞 +91 7990069436 | ✉️ sonivivek0220@gmail.com</p>
+                <p>© 2026 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
